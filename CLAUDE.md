@@ -14,7 +14,7 @@ Personal portfolio site for Liang-Shih Lin, served at https://baoge.dev. Vite + 
 
 ## Commands
 
-Package manager is **bun** (`bun.lockb` is authoritative; `package-lock.json` is stale, do not use npm).
+Use **Bun** with the committed `bun.lock` file.
 
 ```bash
 bun install          # deps
@@ -39,7 +39,7 @@ What does **not** exist, so do not claim it passed:
 
 Collapsing these back to a single `typescript` entry breaks either lint (on 7) or the fast compiler (on 6). typescript-eslint 8.x refuses to load on any TS 7 (its peer range is `<6.1`); revisit when it ships TS 7 support (github.com/typescript-eslint/typescript-eslint/issues/10940). TS 7 also removed `baseUrl`; the `@/*` path alias resolves relative to the tsconfig.
 
-`bunx tsc -p tsconfig.node.json --noEmit` (strict, covers `vite.config.ts` and what it imports) has two pre-existing implicit-any errors in `src/lib/utils.ts` from the self-referencing `md` renderer. They predate the upgrade and Vite does not typecheck, so they do not block the build.
+Run `bunx tsc -p tsconfig.node.json --noEmit` for strict checks on `vite.config.ts` and its imports, including the Markdown renderer.
 
 ### Toolchain notes
 
@@ -51,7 +51,9 @@ Collapsing these back to a single `typescript` entry breaks either lint (on 7) o
 
 ### Routing and shells
 
-`src/App.tsx` holds the router: `/` (Index), `/projects`, `/blog`, `/blog/:slug`, `*`. Two visual shells:
+`src/App.tsx` holds the router. The `githubPagesRoutes` plugin in `vite.config.ts` emits directory indexes for `/projects`, `/blog`, and each imported Markdown post so direct links and reloads work on GitHub Pages. Add new static routes to both places. Test direct URLs after `bun run build` with `python3 -m http.server --bind 127.0.0.1 --directory dist` to catch paths that Vite's SPA fallback would hide.
+
+The site uses two visual shells.
 
 - **Home (`src/pages/Index.tsx`)** is a fake terminal session. It composes `CommandBlock` sections from `src/components/home/`. `CommandBlock` renders commands and output immediately. Only its decorative cursor briefly animates through CSS, gated on `prefers-reduced-motion: no-preference`. The decorative boot sequence still uses GSAP with a reduced-motion guard. Never hide essential content behind an animation. The prompt string lives in `src/components/home/prompt.ts`.
 - **Every other page** wraps in `SidebarLayout` (`src/components/layout/`), a fixed left rail with page nav.
