@@ -1,3 +1,4 @@
+import Availability from "./Availability";
 import SiteNavigation from "./SiteNavigation";
 import { Link, NavLink } from "react-router-dom";
 
@@ -46,7 +47,7 @@ const SiteSidebar = ({ sections }: SiteSidebarProps) => {
         </p>
         <p className="mt-4 flex items-center gap-2 text-xs text-emerald-400">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-          available — taiwan, utc+8
+          <Availability />
         </p>
 
         <nav

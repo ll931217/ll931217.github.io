@@ -6,6 +6,7 @@ import LivePrompt from "@/components/home/LivePrompt";
 import ProjectsCommand from "@/components/home/ProjectsCommand";
 import TerminalChrome from "@/components/home/TerminalChrome";
 import WritingCommand from "@/components/home/WritingCommand";
+import Availability from "@/components/layout/Availability";
 
 const SKILL_TREE = [
   "skills/",
@@ -45,7 +46,9 @@ const Index = () => {
           <p>
             8+ years turning complex problems into clean, efficient solutions.
           </p>
-          <p className="text-sm text-emerald-400">status: available — taiwan, utc+8</p>
+          <p className="text-sm text-emerald-400">
+            status: <Availability />
+          </p>
           <div className="flex flex-wrap gap-3 pt-4">
             <Link
               to="/projects"
