@@ -33,7 +33,7 @@ hljs.registerLanguage("xml", xml);
 export const md = MarkdownIt({
   html: true,
   linkify: true,
-  highlight: (str, lang) => {
+  highlight: (str, lang): string => {
     if (lang && hljs.getLanguage(lang)) {
       try {
         return (
